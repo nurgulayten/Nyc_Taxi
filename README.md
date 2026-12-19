@@ -31,16 +31,29 @@ NYC sarı taksi verisinin Ocak 2026 ayına ait **3,7 milyon** yolculuk kaydını
 | Sorgu süresi (CSV / Parquet) | 11,56 sn / **0,88 sn** (13,2 kat hızlı) |
 
 ### 1. Saatlere göre yoğunluk
+
+![Saatlere göre yolculuk sayısı](images/saatlik_yolculuk.png)
+
 - Talep gece boyunca azalıyor, 04:00'te en düşük seviyeye iniyor ve 18:00'de zirve yapıyor.
 - Ayrı bir sabah zirvesi yok; talep gün boyunca artıyor. 15:00–19:59 arası yolculukların **%30,6'sını** oluşturuyor.
 - **Hafta içi** sabah saatleri (07:00–08:00) çok daha yoğun. **Hafta sonu** ise gece yarısından sonra yoğunluk artıyor: 00:00'da hafta sonu günde ortalama 6.216, hafta içi 2.382 yolculuk var.
 
+![Hafta içi ve hafta sonu saatlik ortalama](images/hafta_ici_hafta_sonu.png)
+
 ### 2. Bölgelere göre yoğunluk
+
+![En çok yolculuk başlayan 15 bölge](images/en_yogun_15_bolge.png)
+
 - En çok yolculuk başlayan 15 bölgenin 14'ü Manhattan'da; Manhattan dışından listeye yalnızca **JFK Airport** giriyor. Bu 15 bölge yolculukların %45,82'sini oluşturuyor.
 - Bitiş tarafında ilk 15 bölgenin hepsi Manhattan'da; en çok yolculuğun bittiği bölge Upper East Side North.
 - Queens'in bitiş payı başlangıç payından 3,61 puan düşük. Bu, havalimanlarından başlayan yolculukların çoğunun Manhattan'da bitmesiyle açıklanabilir.
 
+![İlçelere göre başlangıç ve bitiş payı](images/ilce_baslangic_bitis.png)
+
 ### 3–4. CSV ve Parquet
+
+![CSV ve Parquet: sorgu süresi ve dosya boyutu](images/csv_parquet.png)
+
 - Parquet aynı veriyi %82,3 daha az yerde saklıyor.
 - Aynı filtre + gruplama sorgusu Parquet'te ortalama 13,2 kat hızlı çalıştı. En yavaş Parquet ölçümü bile en hızlı CSV ölçümünden yaklaşık 8,5 kat kısa.
 - İki biçim de aynı sonucu verdi (5.789 satır, 2.726.394 yolculuk); fark yalnızca okuma biçiminden geliyor. Parquet sadece gereken sütunları okuyor ve metin ayrıştırma gerektirmiyor.
@@ -111,7 +124,7 @@ Java 17 kurulu olmalıdır.
 
 ```bash
 git clone https://github.com/nurgulayten/Nyc_Taxi.git
-cd REPO_ADI
+cd Nyc_Taxi
 pip install "pyspark==4.0.*" pandas matplotlib jupyter
 jupyter notebook NYC_Taxi_Analizi.ipynb
 ```
